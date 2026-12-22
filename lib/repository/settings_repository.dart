@@ -219,6 +219,21 @@ class SettingsRepository {
     );
   }
 
+  //导出时嵌入视频封面缩略图Checked
+  static const String embedCoverThumbnailCheckedKey =
+      'embedCoverThumbnailChecked';
+
+  static setEmbedCoverThumbnailChecked(bool checked) {
+    _localStorage.saveValue(embedCoverThumbnailCheckedKey, checked);
+  }
+
+  static bool getEmbedCoverThumbnailChecked() {
+    return _localStorage.loadValue(
+      embedCoverThumbnailCheckedKey,
+      defaultValue: true,
+    );
+  }
+
   //导出时添加序号
   static const String exportFileAddIndexKey = 'exportFileAddIndex';
 

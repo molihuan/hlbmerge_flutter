@@ -107,6 +107,16 @@ class PresetScreen extends ConsumerWidget {
             ),
           ),
           ListTile(
+            title: const Text("导出时嵌入视频封面"),
+            subtitle: const Text("将视频封面写入 MP4 缩略图元数据"),
+            trailing: Switch(
+              value: syncUiState.checkEmbedCoverThumbnail,
+              onChanged: (v) {
+                syncIntent.changeEmbedCoverThumbnailChecked(v);
+              },
+            ),
+          ),
+          ListTile(
             title: const Text("关于我们"),
             onTap: () async {
               intent.showAboutUsDialog(context);

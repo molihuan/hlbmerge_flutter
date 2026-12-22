@@ -13,6 +13,8 @@ abstract class SyncPresetState with _$SyncPresetState {
     @Default(false) bool checkExportAddIndex,
     //导出弹幕文件
     @Default(false) bool checkExportDanmakuFile,
+    //导出时嵌入视频封面缩略图
+    @Default(true) bool checkEmbedCoverThumbnail,
     String? errMsg,
   }) = _SyncPresetState;
 }

@@ -10,12 +10,15 @@ import 'package:path/path.dart' as path;
 
 import '../base_export_file_server.dart';
 import '../cache_data_manager.dart';
+import '../mp4_thumbnail_embedder.dart';
 import '../merge/model/cache_group.dart';
 import '../merge/model/cache_item.dart';
 
 abstract class BaseCopyFileServer implements BaseExportFileServer {
   final _singleOutputPathChecked =
       SettingsRepository.getSingleOutputPathChecked();
+  final _isEmbedCoverThumbnail =
+      SettingsRepository.getEmbedCoverThumbnailChecked();
 
   // 准备数据
   Future<bool> prepareData(CacheItem item);
@@ -76,6 +79,15 @@ abstract class BaseCopyFileServer implements BaseExportFileServer {
 
     //导出文件
     final result = await finalExportFile(exportTargetPath, outputPath);
+
+    if (result.item1 &&
+        _isEmbedCoverThumbnail &&
+        outputFileMode == OutputFileMode.video) {
+      await Mp4ThumbnailEmbedder.embedCoverForCacheItem(
+        outputPath: outputPath,
+        item: item,
+      );
+    }
 
     return result;
   }
