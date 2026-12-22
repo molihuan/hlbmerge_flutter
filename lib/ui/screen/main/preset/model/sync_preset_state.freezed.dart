@@ -17,7 +17,8 @@ mixin _$SyncPresetState {
 //是否单一输出目录
  bool get checkSingleOutputPath;//导出时添加序号
  bool get checkExportAddIndex;//导出弹幕文件
- bool get checkExportDanmakuFile; String? get errMsg;
+ bool get checkExportDanmakuFile;//导出时嵌入视频封面缩略图
+ bool get checkEmbedCoverThumbnail; String? get errMsg;
 /// Create a copy of SyncPresetState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,16 @@ $SyncPresetStateCopyWith<SyncPresetState> get copyWith => _$SyncPresetStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SyncPresetState&&(identical(other.checkSingleOutputPath, checkSingleOutputPath) || other.checkSingleOutputPath == checkSingleOutputPath)&&(identical(other.checkExportAddIndex, checkExportAddIndex) || other.checkExportAddIndex == checkExportAddIndex)&&(identical(other.checkExportDanmakuFile, checkExportDanmakuFile) || other.checkExportDanmakuFile == checkExportDanmakuFile)&&(identical(other.errMsg, errMsg) || other.errMsg == errMsg));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SyncPresetState&&(identical(other.checkSingleOutputPath, checkSingleOutputPath) || other.checkSingleOutputPath == checkSingleOutputPath)&&(identical(other.checkExportAddIndex, checkExportAddIndex) || other.checkExportAddIndex == checkExportAddIndex)&&(identical(other.checkExportDanmakuFile, checkExportDanmakuFile) || other.checkExportDanmakuFile == checkExportDanmakuFile)&&(identical(other.checkEmbedCoverThumbnail, checkEmbedCoverThumbnail) || other.checkEmbedCoverThumbnail == checkEmbedCoverThumbnail)&&(identical(other.errMsg, errMsg) || other.errMsg == errMsg));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,checkSingleOutputPath,checkExportAddIndex,checkExportDanmakuFile,errMsg);
+int get hashCode => Object.hash(runtimeType,checkSingleOutputPath,checkExportAddIndex,checkExportDanmakuFile,checkEmbedCoverThumbnail,errMsg);
 
 @override
 String toString() {
-  return 'SyncPresetState(checkSingleOutputPath: $checkSingleOutputPath, checkExportAddIndex: $checkExportAddIndex, checkExportDanmakuFile: $checkExportDanmakuFile, errMsg: $errMsg)';
+  return 'SyncPresetState(checkSingleOutputPath: $checkSingleOutputPath, checkExportAddIndex: $checkExportAddIndex, checkExportDanmakuFile: $checkExportDanmakuFile, checkEmbedCoverThumbnail: $checkEmbedCoverThumbnail, errMsg: $errMsg)';
 }
 
 
@@ -48,7 +49,7 @@ abstract mixin class $SyncPresetStateCopyWith<$Res>  {
   factory $SyncPresetStateCopyWith(SyncPresetState value, $Res Function(SyncPresetState) _then) = _$SyncPresetStateCopyWithImpl;
 @useResult
 $Res call({
- bool checkSingleOutputPath, bool checkExportAddIndex, bool checkExportDanmakuFile, String? errMsg
+ bool checkSingleOutputPath, bool checkExportAddIndex, bool checkExportDanmakuFile, bool checkEmbedCoverThumbnail, String? errMsg
 });
 
 
@@ -65,11 +66,12 @@ class _$SyncPresetStateCopyWithImpl<$Res>
 
 /// Create a copy of SyncPresetState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? checkSingleOutputPath = null,Object? checkExportAddIndex = null,Object? checkExportDanmakuFile = null,Object? errMsg = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? checkSingleOutputPath = null,Object? checkExportAddIndex = null,Object? checkExportDanmakuFile = null,Object? checkEmbedCoverThumbnail = null,Object? errMsg = freezed,}) {
   return _then(_self.copyWith(
 checkSingleOutputPath: null == checkSingleOutputPath ? _self.checkSingleOutputPath : checkSingleOutputPath // ignore: cast_nullable_to_non_nullable
 as bool,checkExportAddIndex: null == checkExportAddIndex ? _self.checkExportAddIndex : checkExportAddIndex // ignore: cast_nullable_to_non_nullable
 as bool,checkExportDanmakuFile: null == checkExportDanmakuFile ? _self.checkExportDanmakuFile : checkExportDanmakuFile // ignore: cast_nullable_to_non_nullable
+as bool,checkEmbedCoverThumbnail: null == checkEmbedCoverThumbnail ? _self.checkEmbedCoverThumbnail : checkEmbedCoverThumbnail // ignore: cast_nullable_to_non_nullable
 as bool,errMsg: freezed == errMsg ? _self.errMsg : errMsg // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -156,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool checkSingleOutputPath,  bool checkExportAddIndex,  bool checkExportDanmakuFile,  String? errMsg)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool checkSingleOutputPath,  bool checkExportAddIndex,  bool checkExportDanmakuFile,  bool checkEmbedCoverThumbnail,  String? errMsg)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SyncPresetState() when $default != null:
-return $default(_that.checkSingleOutputPath,_that.checkExportAddIndex,_that.checkExportDanmakuFile,_that.errMsg);case _:
+return $default(_that.checkSingleOutputPath,_that.checkExportAddIndex,_that.checkExportDanmakuFile,_that.checkEmbedCoverThumbnail,_that.errMsg);case _:
   return orElse();
 
 }
@@ -177,10 +179,10 @@ return $default(_that.checkSingleOutputPath,_that.checkExportAddIndex,_that.chec
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool checkSingleOutputPath,  bool checkExportAddIndex,  bool checkExportDanmakuFile,  String? errMsg)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool checkSingleOutputPath,  bool checkExportAddIndex,  bool checkExportDanmakuFile,  bool checkEmbedCoverThumbnail,  String? errMsg)  $default,) {final _that = this;
 switch (_that) {
 case _SyncPresetState():
-return $default(_that.checkSingleOutputPath,_that.checkExportAddIndex,_that.checkExportDanmakuFile,_that.errMsg);case _:
+return $default(_that.checkSingleOutputPath,_that.checkExportAddIndex,_that.checkExportDanmakuFile,_that.checkEmbedCoverThumbnail,_that.errMsg);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +199,10 @@ return $default(_that.checkSingleOutputPath,_that.checkExportAddIndex,_that.chec
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool checkSingleOutputPath,  bool checkExportAddIndex,  bool checkExportDanmakuFile,  String? errMsg)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool checkSingleOutputPath,  bool checkExportAddIndex,  bool checkExportDanmakuFile,  bool checkEmbedCoverThumbnail,  String? errMsg)?  $default,) {final _that = this;
 switch (_that) {
 case _SyncPresetState() when $default != null:
-return $default(_that.checkSingleOutputPath,_that.checkExportAddIndex,_that.checkExportDanmakuFile,_that.errMsg);case _:
+return $default(_that.checkSingleOutputPath,_that.checkExportAddIndex,_that.checkExportDanmakuFile,_that.checkEmbedCoverThumbnail,_that.errMsg);case _:
   return null;
 
 }
@@ -212,7 +214,7 @@ return $default(_that.checkSingleOutputPath,_that.checkExportAddIndex,_that.chec
 
 
 class _SyncPresetState extends SyncPresetState {
-  const _SyncPresetState({this.checkSingleOutputPath = false, this.checkExportAddIndex = false, this.checkExportDanmakuFile = false, this.errMsg}): super._();
+  const _SyncPresetState({this.checkSingleOutputPath = false, this.checkExportAddIndex = false, this.checkExportDanmakuFile = false, this.checkEmbedCoverThumbnail = true, this.errMsg}): super._();
   
 
 //是否单一输出目录
@@ -221,6 +223,8 @@ class _SyncPresetState extends SyncPresetState {
 @override@JsonKey() final  bool checkExportAddIndex;
 //导出弹幕文件
 @override@JsonKey() final  bool checkExportDanmakuFile;
+//导出时嵌入视频封面缩略图
+@override@JsonKey() final  bool checkEmbedCoverThumbnail;
 @override final  String? errMsg;
 
 /// Create a copy of SyncPresetState
@@ -233,16 +237,16 @@ _$SyncPresetStateCopyWith<_SyncPresetState> get copyWith => __$SyncPresetStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SyncPresetState&&(identical(other.checkSingleOutputPath, checkSingleOutputPath) || other.checkSingleOutputPath == checkSingleOutputPath)&&(identical(other.checkExportAddIndex, checkExportAddIndex) || other.checkExportAddIndex == checkExportAddIndex)&&(identical(other.checkExportDanmakuFile, checkExportDanmakuFile) || other.checkExportDanmakuFile == checkExportDanmakuFile)&&(identical(other.errMsg, errMsg) || other.errMsg == errMsg));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SyncPresetState&&(identical(other.checkSingleOutputPath, checkSingleOutputPath) || other.checkSingleOutputPath == checkSingleOutputPath)&&(identical(other.checkExportAddIndex, checkExportAddIndex) || other.checkExportAddIndex == checkExportAddIndex)&&(identical(other.checkExportDanmakuFile, checkExportDanmakuFile) || other.checkExportDanmakuFile == checkExportDanmakuFile)&&(identical(other.checkEmbedCoverThumbnail, checkEmbedCoverThumbnail) || other.checkEmbedCoverThumbnail == checkEmbedCoverThumbnail)&&(identical(other.errMsg, errMsg) || other.errMsg == errMsg));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,checkSingleOutputPath,checkExportAddIndex,checkExportDanmakuFile,errMsg);
+int get hashCode => Object.hash(runtimeType,checkSingleOutputPath,checkExportAddIndex,checkExportDanmakuFile,checkEmbedCoverThumbnail,errMsg);
 
 @override
 String toString() {
-  return 'SyncPresetState(checkSingleOutputPath: $checkSingleOutputPath, checkExportAddIndex: $checkExportAddIndex, checkExportDanmakuFile: $checkExportDanmakuFile, errMsg: $errMsg)';
+  return 'SyncPresetState(checkSingleOutputPath: $checkSingleOutputPath, checkExportAddIndex: $checkExportAddIndex, checkExportDanmakuFile: $checkExportDanmakuFile, checkEmbedCoverThumbnail: $checkEmbedCoverThumbnail, errMsg: $errMsg)';
 }
 
 
@@ -253,7 +257,7 @@ abstract mixin class _$SyncPresetStateCopyWith<$Res> implements $SyncPresetState
   factory _$SyncPresetStateCopyWith(_SyncPresetState value, $Res Function(_SyncPresetState) _then) = __$SyncPresetStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool checkSingleOutputPath, bool checkExportAddIndex, bool checkExportDanmakuFile, String? errMsg
+ bool checkSingleOutputPath, bool checkExportAddIndex, bool checkExportDanmakuFile, bool checkEmbedCoverThumbnail, String? errMsg
 });
 
 
@@ -270,11 +274,12 @@ class __$SyncPresetStateCopyWithImpl<$Res>
 
 /// Create a copy of SyncPresetState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? checkSingleOutputPath = null,Object? checkExportAddIndex = null,Object? checkExportDanmakuFile = null,Object? errMsg = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? checkSingleOutputPath = null,Object? checkExportAddIndex = null,Object? checkExportDanmakuFile = null,Object? checkEmbedCoverThumbnail = null,Object? errMsg = freezed,}) {
   return _then(_SyncPresetState(
 checkSingleOutputPath: null == checkSingleOutputPath ? _self.checkSingleOutputPath : checkSingleOutputPath // ignore: cast_nullable_to_non_nullable
 as bool,checkExportAddIndex: null == checkExportAddIndex ? _self.checkExportAddIndex : checkExportAddIndex // ignore: cast_nullable_to_non_nullable
 as bool,checkExportDanmakuFile: null == checkExportDanmakuFile ? _self.checkExportDanmakuFile : checkExportDanmakuFile // ignore: cast_nullable_to_non_nullable
+as bool,checkEmbedCoverThumbnail: null == checkEmbedCoverThumbnail ? _self.checkEmbedCoverThumbnail : checkEmbedCoverThumbnail // ignore: cast_nullable_to_non_nullable
 as bool,errMsg: freezed == errMsg ? _self.errMsg : errMsg // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

@@ -9,6 +9,7 @@ import '../../../utils/file_util.dart';
 import '../../../utils/str_util.dart';
 import '../base_export_file_server.dart';
 import '../cache_data_manager.dart';
+import '../mp4_thumbnail_embedder.dart';
 import 'model/cache_group.dart';
 import 'model/cache_item.dart';
 import 'package:path/path.dart' as path;
@@ -18,17 +19,32 @@ abstract class BaseMergeServer implements BaseExportFileServer {
       SettingsRepository.getSingleOutputPathChecked();
   final _isExportDanmakuFile =
       SettingsRepository.getExportDanmakuFileChecked();
+  final _isEmbedCoverThumbnail =
+      SettingsRepository.getEmbedCoverThumbnailChecked();
 
   Future<Tuple2<bool, String?>> mergeBefore(CacheItem item);
 
-  void mergeAfter(CacheItem item,Tuple2<bool, String?> result,String outputPath){
+  Future<void> mergeAfter(
+    CacheItem item,
+    Tuple2<bool, String?> result,
+    String outputPath,
+    OutputFileMode outputFileMode,
+  ) async {
     if (result.item1) {
+      // 将视频封面嵌入 MP4 缩略图元数据（参考 yt-dlp --embed-thumbnail）
+      if (_isEmbedCoverThumbnail && outputFileMode.extension == "mp4") {
+        await Mp4ThumbnailEmbedder.embedCoverForCacheItem(
+          outputPath: outputPath,
+          item: item,
+        );
+      }
+
       // 导出弹幕文件
       if (_isExportDanmakuFile) {
         final srcPath = item.danmakuPath;
         final destPath = FileUtil.changeFileExtension(outputPath, "xml");
         if (srcPath != null) {
-          FileUtil.copyFile(srcPath, destPath);
+          await FileUtil.copyFile(srcPath, destPath);
         }
       }
     }
@@ -76,7 +92,7 @@ abstract class BaseMergeServer implements BaseExportFileServer {
     //合并文件
     final result = await finalMerge(item,outputPath);
 
-    mergeAfter(item, result, outputPath);
+    await mergeAfter(item, result, outputPath, outputFileMode);
 
     Log.e(result);
 
