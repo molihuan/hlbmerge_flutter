@@ -18,11 +18,14 @@ class SyncPresetNotifier extends _$SyncPresetNotifier {
     bool checkExportAddIndex = SettingsRepository.getExportFileAddIndex();
     bool checkExportDanmakuFile =
         SettingsRepository.getExportDanmakuFileChecked();
+    bool checkEmbedCoverThumbnail =
+        SettingsRepository.getEmbedCoverThumbnailChecked();
 
     final bean = SyncPresetState(
       checkSingleOutputPath: checkSingleOutputPath,
       checkExportAddIndex: checkExportAddIndex,
       checkExportDanmakuFile: checkExportDanmakuFile,
+      checkEmbedCoverThumbnail: checkEmbedCoverThumbnail,
     );
     return bean;
   }
@@ -45,6 +48,11 @@ class SyncPresetNotifier extends _$SyncPresetNotifier {
   void changeExportDanmakuFileChecked(bool v) {
     SettingsRepository.setExportDanmakuFileChecked(v);
     state = state.copyWith(checkExportDanmakuFile: v);
+  }
+
+  void changeEmbedCoverThumbnailChecked(bool v) {
+    SettingsRepository.setEmbedCoverThumbnailChecked(v);
+    state = state.copyWith(checkEmbedCoverThumbnail: v);
   }
 
 

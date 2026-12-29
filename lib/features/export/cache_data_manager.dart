@@ -122,7 +122,9 @@ class CacheDataManager {
                     cacheItem.audioPath = file.path;
                   } else if (file.path.endsWith("video.m4s")) {
                     cacheItem.videoPath = file.path;
-                  } else if (file.path.endsWith("cover.jpg")) {
+                  } else if (file.path.toLowerCase().endsWith("cover.jpg") ||
+                      file.path.toLowerCase().endsWith("cover.jpeg") ||
+                      file.path.toLowerCase().endsWith("cover.png")) {
                     cacheItem.coverPath = file.path;
                   } else if (file.path.endsWith(".blv")) {
                     blvFiles.add(file);
@@ -135,6 +137,7 @@ class CacheDataManager {
                   return it.path;
                 }).toList();
               }
+              cacheItem.groupCoverPath ??= cacheItem.coverPath;
               //判断是否可以合并音视频
               if (cacheItem.canMergeAudioVideo()) {
                 cacheItem.groupId = firstDir.path;
@@ -244,9 +247,13 @@ class CacheDataManager {
               // print(file.path);
               //收集m4s文件
               m4sFiles.add(file);
-            } else if (file.path.endsWith("group.jpg")) {
+            } else if (file.path.toLowerCase().endsWith("group.jpg") ||
+                file.path.toLowerCase().endsWith("group.jpeg") ||
+                file.path.toLowerCase().endsWith("group.png")) {
               cacheItem.groupCoverPath = file.path;
-            } else if (file.path.endsWith("image.jpg")) {
+            } else if (file.path.toLowerCase().endsWith("image.jpg") ||
+                file.path.toLowerCase().endsWith("image.jpeg") ||
+                file.path.toLowerCase().endsWith("image.png")) {
               cacheItem.coverPath = file.path;
             }
           }
